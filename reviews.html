@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Tokio site</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* --- Contenido de css/globals.css --- */
+
+        /* 1. IMPORTACIÓN DE FUENTES */
+        @import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=M+PLUS+Rounded+1c:wght@400;700&display=swap');
+
+        :root {
+            --color-primary: #b10302;
+            --color-secondary: #8c9657;
+            --color-accent: #f4e0b2;
+            --color-background: #fefdfa;
+            --color-white: #ffffff;
+            --color-text: #4a4a4a;
+            --color-text-muted: #8c9657;
+            
+            --font-body: 'M PLUS Rounded 1c', sans-serif;
+            --font-heading: 'Gochi Hand', cursive;
+        }
+
+        /* 2. RESET Y GLOBALES */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            margin: 0;
+            padding-top: 60px; /* Espacio para la nav fija */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--color-text);
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .muted {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        /* 3. BARRA DE NAVEGACIÓN (SOBREESCRIBIENDO MATERIALIZE) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: rgba(254, 253, 250, 0.9);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        nav .nav-wrapper {
+            background-color: transparent !important; 
+            padding: 0 1rem;
+        }
+
+        nav .brand-logo {
+            color: var(--color-primary) !important;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.8rem !important;
+        }
+
+        /* 4. ESTILOS PARA MENÚ HAMBURGUESA CUSTOM */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            float: right; 
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 0 15px;
+            line-height: 60px;
+            color: var(--color-text) !important;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--color-primary) !important;
+            text-decoration: none;
+        }
+
+        .nav-menu li a.active {
+            color: var(--color-primary) !important;
+        }
+
+        .nav-menu li a.active::after {
+            content: '';
+            display: block;
+            width: 70%;
+            height: 3px;
+            background: var(--color-primary);
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 5. LÓGICA DEL HAMBURGUESA (MÓVIL) */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-hamburger {
+            display: none;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 101;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--color-text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* 6. RESPONSIVE NAV */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-background);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            .nav-menu li a {
+                line-height: 50px;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid var(--color-accent);
+            }
+            .nav-menu li a.active::after {
+                display: none;
+            }
+            .nav-hamburger {
+                display: block;
+            }
+            .nav-toggle:checked ~ .nav-menu {
+                display: flex;
+            }
+            .nav-toggle:checked ~ .nav-hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .nav-toggle:checked ~ .nav-hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle:checked ~ .nav-hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+        
+        /* --- Contenido de css/theme-vintage.css --- */
+
+        /* 1. GRID DE TARJETAS (AJUSTE MATERIALIZE) */
+        .row {
+            margin-bottom: 0 !important;
+        }
+        
+        .row .col {
+            padding: 0 0.75rem !important;
+            margin-bottom: 1.5rem; /* Espacio vertical */
+        }
+        
+        /* 2. ESTILOS DE TARJETAS (OVERRIDE MATERIALIZE) */
+        .card {
+            background: var(--color-white) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07) !important;
+            margin: 0 !important;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+            transform: translateY(-5px);
+        }
+
+        .card .card-image {
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card .card-image img {
+            height: 250px; /* Altura estándar para tarjetas */
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .card .card-image .card-title {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.4rem !important;
+            line-height: 1.4 !important;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        .card .card-content {
+            flex-grow: 1;
+            padding: 20px !important;
+        }
+        
+        /* Estilos específicos para Reviews */
+        .card .card-content .rating {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .card .card-content .review-text {
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            font-style: italic; /* Diferenciamos la review */
+        }
+        
+        .card .card-content p { /* Fallback por si no se usa la clase */
+            color: var(--color-text);
+        }
+
+
+        .card .card-action {
+            background-color: transparent !important;
+            border-top: 1px solid var(--color-accent) !important;
+            padding: 16px 20px !important;
+        }
+        
+        .card .card-action a {
+            color: var(--color-primary) !important;
+            font-weight: 700;
+            text-transform: none !important;
+            font-size: 1rem;
+        }
+        .card .card-action a:hover {
+            color: var(--color-text) !important;
+        }
+
+        /* 3. FOOTER (Estilos reutilizados) */
+        .site-footer {
+            background-color: var(--color-accent);
+            color: var(--color-text);
+            padding-top: 3rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-left {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+        }
+        .footer-logo::before {
+            content: "TOKIO";
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: var(--color-white);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* **PASO 3: Ajuste CSS para iconos** */
+        .socials a {
+            display: inline-flex; /* Usamos flex para centrar el icono */
+            align-items: center;
+            justify-content: center;
+            width: 32px; /* Un poco más grande para el icono */
+            height: 32px;
+            background-color: rgba(0,0,0,0.1);
+            color: var(--color-text);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 1rem; /* Tamaño del icono */
+        }
+        /* Quitamos estilos de texto que ya no aplican */
+        /* .socials a { font-size: 0.8rem; font-weight: 700; line-height: 30px; text-align: center;} */
+
+
+        .socials a:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        .footer-col a:hover {
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-text-muted);
+            color: var(--color-text-muted);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: var(--color-text-muted);
+            color: var(--color-white);
+        }
+         body::before {
+              content: '';
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background-image: url('fondo 4.jpg');
+              background-size: cover;
+              background-position: center;
+              opacity: 0.30;
+              z-index: 0;
+              pointer-events: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            background-color: rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand-logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="IMG_1870-removebg-preview.png" alt="Logo Tokio" style="height:90px;width:auto;object-fit:contain;">
+            </a>
+            <input id="nav-toggle" class="nav-toggle" type="checkbox">
+            <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li> 
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="animes.html">Animes</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="reviews.html" class="active">Reviews</a></li>
+                <li><a href="recommendations.html">Recommendations</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Anime Reviews</h1>
+        <div class="row">
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://fotografias-neox.atresmedia.com/clipping/cmsimages01/2022/04/29/818748E7-9226-44E1-AAA8-71F64FF25EBC/guia-relleno-bleach-capitulos-mas-importantes-centrarse-solo-historia_69.jpg?crop=558,314,x22,y0&width=1280&height=720&optimize=low&format=jpg">
+                        <span class="card-title">Bleach</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">9.3/10</div>
+                        <p class="review-text">Un viaje épico entre el mundo espiritual.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=cover,format=auto,quality=85,width=1920/keyart/GY3VKX1MR-backdrop_wide">
+                        <span class="card-title">Hunter x Hunter</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">9.4/10</div>
+                        <p class="review-text">Aventura, estrategia y desarrollo de personajes extraordinario.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://www.okchicas.com/wp-content/uploads/2017/04/Candy-Candy-1.jpg">
+                        <span class="card-title">Candy Candy</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">8.7/10</div>
+                        <p class="review-text">Un clásico del shoujo con emociones profundas y romance cautivador.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2025/02/1000053822.jpg">
+                        <span class="card-title">Shield Hero 4</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">8.5/10</div>
+                        <p class="review-text">Un héroe inesperado con aventuras llenas de acción y drama.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=cover,format=auto,quality=85,width=1920/keyart/GRE51QMX6-backdrop_wide">
+                        <span class="card-title">Holy Knight</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">8.6/10</div>
+                        <p class="review-text">Caballeros sagrados en una batalla épica por el destino.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR527SQuNvIoBtfZ98HcHOuWMd5V7fDQ6iGO4nmeK9khWyeTcajTVP4tKMDLznlBH_ect4&usqp=CAU">
+                        <span class="card-title">Chihayafuru</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">9.1/10</div>
+                        <p class="review-text">Una pasión por el arte antiguo en competiciones apasionantes.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=cover,format=auto,quality=85,width=1920/keyart/GR2PQ9K0R-backdrop_wide" alt="Full Metal Panic">
+                        <span class="card-title">Full Metal Panic</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">8.4/10</div>
+                        <p class="review-text">Mechas y acción con una mezcla de comedia y drama.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ3U9vT6E3WpcyqNLTsMPz3xrj1eR7tMlQhw&s" alt="Code Geass">
+                        <span class="card-title">Code Geass</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">9.2/10</div>
+                        <p class="review-text">Un poder sobrenatural y una estrategia política oscura y cautivadora.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://m.media-amazon.com/images/M/MV5BZTc3OTVlZDgtNmVlNS00OGQwLTk1ZDktMjYzZGI3MGVkMzVlXkEyXkFqcGc@._V1_.jpg">
+                        <span class="card-title">Honey and Clover</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">8.8/10</div>
+                        <p class="review-text">Juventud, arte y romance en una historia tierna y nostálgica.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="col s12 m6 l4">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABdVyosBNChijdfQnnn-XROCxy0jFtfCtxl5_2CCTKbvC_wk4k2Cl3g0ufJ0yRmG40QALM76Gqc4150k1WaxAi3iQZSkwXNXw3_52.jpg?r=3bd">
+                        <span class="card-title">Death Note</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">9.4/10</div>
+                        <p class="review-text">Un thriller psicológico adictivo lleno de tensión.</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="#">Leer reseña completa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <div class="footer-logo"></div>
+                    <div>
+                        <h3>TOKIO</h3>
+                        <p class="muted">Te damos la bienvenida a TOKIO, tu destino para descubrir y disfrutar el mejor anime clásico y moderno.</p>
+                        <div class="socials">
+                            <a href="https://www.youtube.com" aria-label="YouTube" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                            <a href="https://x.com" aria-label="X" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explorador</h4>
+                <ul>
+                    <li><a href="#">Explorar lo más popular</a></li>
+                    <li><a href="#">Explorar los Simulcasts</a></li>
+                    <li><a href="#">Calendario de lanzamientos</a></li>
+                    <li><a href="#">Noticias</a></li>
+                    <li><a href="#">Juegos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="#">Acerca</a></li>
+                    <li><a href="#">Hazte con nuestras aplicaciones</a></li>
+                    <li><a href="#">Empleo</a></li>
+                    <li><a href="#">Centro de ayuda</a></li>
+                    <li><a href="#">Contacto de prensa</a></li>
+                </ul>
+                <div style="margin-top:12px;"><button class="lang-btn">Español ▾</button></div>
+            </div>
+        </div>
+    <div class="footer-bottom">© 2025 TOKIO — Todos los derechos reservados</div>
+    </footer>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
